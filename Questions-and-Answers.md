@@ -28,3 +28,6 @@ A: Under Laboratory Data, the variable is LBXGH. Attached is a screenshot from t
 ![Screenshot 2005-2006 laboratory variable list NHANES](http://monosnap.com/image/idqKjeaSPyQvsentxVFtOMEBeYEAef)
 
 ### Q: Where is Two Hour Glucose Tolerance Test (OGTT) in the Laboratory Tests for the years 2001-2004 and 2001-2012 NHANES data?
+
+### Q: Is the *label change* the only "data" change that should have happened with this revision?  
+The 2011-12 BioPro_G.xpt file downloaded on 3/4/2014 compared to the version downloaded on 1/31/14 differ. The ONLY difference that SAS Proc Compare found between the 2 datasets was that the label for LBXSCK has been changed to  Creatine Phosphokinase(CPK) (IU/L) -- from Creatinine Phosphokinase(CPK) (IU/L).  The February 2014 announcement says that BIOPRO_G "data and documentation have been changed".  The documentation now contains a section on LBXSCK that was missing before ("9. Creatine phosphokinase") but no explanation as to what the February 2014 revisions were, as sometimes appear.  However, the data is unchanged other than the 1 label.  There are still 6549 observations and 38 variables.
