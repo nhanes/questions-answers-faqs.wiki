@@ -43,6 +43,21 @@ A: _____
   * The 2011-12 BioPro_G.xpt file downloaded on 3/4/2014 compared to the version downloaded on 1/31/14 differ. 
   * The ONLY difference that SAS Proc Compare found between the 2 datasets was that the label for LBXSCK has been changed to  Creatine Phosphokinase(CPK) (IU/L) -- from Creatinine Phosphokinase(CPK) (IU/L).  
   * The February 2014 announcement says that BIOPRO_G "data and documentation have been changed".  The documentation now contains a section on LBXSCK that was missing before ("9. Creatine phosphokinase") but no explanation as to what the February 2014 revisions were, as sometimes appear.  
-  * However, the data is unchanged other than the 1 label.  There are still 6549 observations and 38 variables.
+  * However, the data seem unchanged other than the 1 label.  There are still 6,549 observations and 38 variables.
 
 A: ______
+
+### Q: To use mixtran SAS macro, should I rename all the dietary recall data variables to be the same in each day, and then append day 1 and day2? 
+  * In the NHANES 2007-2008 and 2009-2010 cycles, the variables are named differently in day 1 and day 2.
+  * I will use the mixtran SAS macro, but my first questions are setting up the data.
+
+A: Yes that approach is correct one… But you may want to check the description for each variable, just to be sure that you are not collating 2 variables of different meaning.
+
+#### Q: Are there other steps preceding running the macro? 
+  * Now that have the data organized, I have entered all the mandatory parameters into the mixtran SAS macro. 
+  * But I get nothing – no output, no log messages, no datasets created.
+
+
+
+
+
