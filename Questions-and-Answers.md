@@ -97,14 +97,12 @@ A: The pam_perday.sas7bdat file should be okay. The error occurred in the last p
 ### Q: Has anyone performed this analysis for Vitamin D?
   * In order to perform an analysis of the 2003/2004 and 2005/2006 NHANES cycles combined, I need to control for energy-adjusted vitamin intake.
   * To control for energy-adjusted vitamin intake, I performed regressions of the log-transformed vitamin intake on the log-transformed energy intake (both averaged over 2 diet recall days) and output the residuals to be included as covariates in models. See code for Vitamin A below.
-`proc reg data=nhanes; `
-`model logvita=logtkcal; `
-`output out=nhanes1 residual=vitar; `
-`run;`
+- `proc reg data=nhanes; `
+- `model logvita=logtkcal; `
+- `output out=nhanes1 residual=vitar; `
+- `run;`
   * If I cannot access the Vitamin D intake data, how I might obtain the residuals from this same regression for Vitamin D?
 
 A: NHANES may not have information on vitamin D intake, though it does measure vitamin D levels in the blood and uses these levels to define adequate vitamin D levels. 
-
-* Note that NHANES is a complex sample survey that requires the use of sample design variables and respondent sampling weights to obtain correct answers. Use of `PROC REG` does not account for the sample design.  Use `PROC SURVEYREG` instead.
-
-
+  * Note that NHANES is a complex sample survey that requires the use of sample design variables and respondent sampling weights to obtain correct answers. Use of `PROC REG` does not account for the sample design.  Use `PROC SURVEYREG` instead.
+A: 2007-2008 is the earliest survey cycle in which vitamin D was included among the nutrients in the dietary data. http://www.cdc.gov/nchs/nhanes/nhanes2007-2008/DR1IFF_E.htm
