@@ -1,7 +1,5 @@
 Welcome to the questions-answers-faqs wiki!
 
-Welcome to the questions-answers-faqs wiki!
-
 ### Q: What is the best way to find continuous NHANES variables? 
 
 A: Go to: http://wwwn.cdc.gov/nchs/nhanes/search/default.aspx Enter a pertinent search term. 
