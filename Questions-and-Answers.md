@@ -57,7 +57,54 @@ A: Yes that approach is correct one… But you may want to check the description
   * Now that have the data organized, I have entered all the mandatory parameters into the mixtran SAS macro. 
   * But I get nothing – no output, no log messages, no datasets created.
 
+### Q: Where are the public use 2005-2006 cardiovascular fitness data and documentation? 
+* I’ve looked at the tutorials and have found the documentation easy to locate for 2000-2001 and 2003-2004, but haven’t been able to find it for 2005-2006
 
+A: _____
 
+### Q: When I analyze associations between an exposure and metabolic syndrome itself (a derived variable with fasting and non-fasting parameters), am I still required to use the fasting weights? 
+* I would like to confirm the appropriate weight to use to look at metabolic syndrome in NHANES.  
+* Many of the individual parameters in the definition of metabolic syndrome come from the morning fasting subsample, and analysis of these variables require the morning fasting subsample weight.  
+* I wanted to confirm my assumption before unnecessarily restricting the sample.
+
+A: That is correct. Use the fasting weights for all metabolic syndrome analysis with objectively measured biomarkers in NHANES.
+A: [This analysis](http://www.sciencedirect.com/science/article/pii/S0735109713023747) of MetS used fasting weights, which is the weight of the components with the lowest sample size and thus the weights that are recommended. The online supplement contains the sample sizes by year/race/gender that were used.
+
+### Q: Where are income and poverty variables for 2011-2012?  [2013/12/16]
+  * I found several variables for income and poverty in the 2009-2011 demographic and questionnaire files but cannot find any variables for the 2011-2012 cycle.  
+A: 2011-2012 NHANES has not released the poverty income ratio variable yet, but did [collect](www.cdc.gov/nchs/data/nhanes/nhanes_11_12/inq_family.pdf) it (indfmpir).
+A: The release of these data has been delayed.
+
+### Q: Does NHANES-III have income/poverty variable(s)?
+
+A: NHANES III has a poverty income ratio variable (DMPPIR).
+A: Several other income variables such as “HFF18” for total family 12 month income < $20,000, “HFF19R” for total family 12 month income group (ph1), and “HFF20R” for total family income, last month, group (ph1). They are all in the Household Adult File. 
+
+### Q: Are serum glucose and/or serum vitamin D available variables for 2011-2012 NHANES?
+  * If so, how do I find the data to analyze? 
+  * If I use SPSS can it be converted into SPSS or do I need to enter all of the data in myself?
+
+### Q: Is anyone aware of sleep related questions (including hours of sleep) which were asked to NHANES III participants?
+
+A: NHANES III has a few questions about insomnia symptoms (but not about sleep duration).  An analysis of these data is in this [paper](http://www.ncbi.nlm.nih.gov/pubmed/19467926)
+
+### Q: NHANES accelerometer data file with errors?
+* There were programming errors for the SAS program (PAXMSTR.SAS) if it was downloaded between May 20 and September 24, 2013. 
+* Does this data file PAM_PERDAY.SAS7BDAT also have errors? http://www.cdc.gov/nchs/tutorials/PhysicalActivity/Downloads/downloads.htm
+
+A: The pam_perday.sas7bdat file should be okay. The error occurred in the last part of the PAXMSTR.SAS code that summarized data in pam_per day to the person level data set. For those who have the erroneous code, the error was a missing “by seqn” statement in the final merge of accelerometer data and demographic data. 
+
+### Q: Has anyone performed this analysis for Vitamin D?
+  * In order to perform an analysis of the 2003/2004 and 2005/2006 NHANES cycles combined, I need to control for energy-adjusted vitamin intake.
+  * To control for energy-adjusted vitamin intake, I performed regressions of the log-transformed vitamin intake on the log-transformed energy intake (both averaged over 2 diet recall days) and output the residuals to be included as covariates in models. See code for Vitamin A below.
+`proc reg data=nhanes; `
+`model logvita=logtkcal; `
+`output out=nhanes1 residual=vitar; `
+`run;`
+  * If I cannot access the Vitamin D intake data, how I might obtain the residuals from this same regression for Vitamin D?
+
+A: NHANES may not have information on vitamin D intake, though it does measure vitamin D levels in the blood and uses these levels to define adequate vitamin D levels. 
+
+* Note that NHANES is a complex sample survey that requires the use of sample design variables and respondent sampling weights to obtain correct answers. Use of `PROC REG` does not account for the sample design.  Use `PROC SURVEYREG` instead.
 
 
