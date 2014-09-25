@@ -1,33 +1,41 @@
 Welcome to the questions-answers-faqs wiki!
 
 ### Q: What is the best way to find continuous NHANES variables? 
-A: Go to http://wwwn.cdc.gov/nchs/nhanes/search/default.aspx & enter a pertinent search term. If you want only a single 2-year cycle select that by the “show results for this cycle only”. 
-* For example, try selecting 2005-2006 to keep from getting inundated with all the variables in all cycles.
-* Some creativity may be necessary. For example, entering “A1c” will get you the interview questions which included “A1c” but not the A1c lab values. But entering “hemoglobin” will include LBXGH since glycohemoglobin is in the LBXGH variable label. You might then back out to find by searching for LBXGH in 2005-2006, then search “LBXGH” for all cycles to discover that A1c values are included in all cycles 1999-2012.
+A: Go to: http://wwwn.cdc.gov/nchs/nhanes/search/default.aspx Enter a pertinent search term. 
+* If you want only a single 2-year cycle select that by the “show results for this cycle only”. 
+** For example, try selecting 2005-2006 to keep from getting inundated with all the variables in all cycles.
+* Some creativity may be necessary. 
+** For example, entering “A1c” will get you the interview questions which included “A1c” but not the A1c lab values. But entering “hemoglobin” will include LBXGH since glycohemoglobin is in the LBXGH variable label. You might then back out to find by searching for LBXGH in 2005-2006, then search “LBXGH” for all cycles to discover that A1c values are included in all cycles 1999-2012.
 * This is a very handy tool CDC has provided. After working with NHANES for many years, I only recently learned about this.
 
 ### Q: When will 2011-2012 dietary data be released?
 A: _______
 
 ### Q: When will 2011-2012 Hepatitis C follow-up questionnaire microdata be released?  
-The 2009-2010 microdata were released in April of 2012 and the 2007-2008 microdata were released in July of 2010.
+* The 2009-2010 microdata were released in April of 2012 and the 2007-2008 microdata were released in July of 2010.
 A: ______
 
 ### Q: What does this mean:
 > Combination of these data with other cycles is recommended when doing analysis. **_These data should not be used with sample weights to make national estimates due to small sample size and a response rate below 50%._** (Only 35 out of 107 eligible completed the questionnaire.) 
-Does that mean that in order to make national estimates, you have to pool multiple cycles? If *pooled* data are still insufficient to be used for national estimates, then what it is the analytic purpose of the data? Thank you!  NHANES is an incredible resource.
+* Does that mean that in order to make national estimates, you have to pool multiple cycles? If *pooled* data are still insufficient to be used for national estimates, then what it is the analytic purpose of the data? 
+* Thank you! NHANES is an incredible resource.
 A: ______
 
 ### Q: 2001-2 for race/ethnicity, why are there two variables: RIDRETH1, RIDRETH2?
 A: RIDRETH1: This race/ethnicity variable is derived by combining responses to questions on race and Hispanic origin. The recode category “5” (Other race – including multiracial) includes following groups: those with single racial/ethnic identity other than Mexican American, Other Hispanic, Non-Hispanic White, and Non-Hispanic Black; those who report more than one racial identity (multiracial); and those with missing values on race/ethnicity.
 
-RIDRETH2 is the race/ethnicity recode that can be linked to the NHANES III race/ethnicity variable. Those who indicated more than one race (multiracial) and then selected a main race as black (non-Hispanic) or white (non-Hispanic) were recoded into those respective categories. The recode category “4” (Other race – including multiracial) includes all remaining single race responses, those who indicated more than one race but did not select a main race, those who indicated a verbatim response to non-specific multiracial heritage (e.g., multiracial, Mulatto), and those with missing values on race.
+* RIDRETH2 is the race/ethnicity recode that can be linked to the NHANES III race/ethnicity variable. Those who indicated more than one race (multiracial) and then selected a main race as black (non-Hispanic) or white (non-Hispanic) were recoded into those respective categories. The recode category “4” (Other race – including multiracial) includes all remaining single race responses, those who indicated more than one race but did not select a main race, those who indicated a verbatim response to non-specific multiracial heritage (e.g., multiracial, Mulatto), and those with missing values on race.
 
 ### Q: Where can I find A1C blood test in the NHANES database years 2001-6.
 A: Under Laboratory Data, the variable is LBXGH. Attached is a screenshot from the 2005-6 laboratory variable list.
 ![Screenshot 2005-2006 laboratory variable list NHANES](http://monosnap.com/image/idqKjeaSPyQvsentxVFtOMEBeYEAef)
 
 ### Q: Where is Two Hour Glucose Tolerance Test (OGTT) in the Laboratory Tests for the years 2001-2004 and 2001-2012 NHANES data?
+A: _____
 
 ### Q: Is the *label change* the only "data" change that should have happened with this revision?  
-The 2011-12 BioPro_G.xpt file downloaded on 3/4/2014 compared to the version downloaded on 1/31/14 differ. The ONLY difference that SAS Proc Compare found between the 2 datasets was that the label for LBXSCK has been changed to  Creatine Phosphokinase(CPK) (IU/L) -- from Creatinine Phosphokinase(CPK) (IU/L).  The February 2014 announcement says that BIOPRO_G "data and documentation have been changed".  The documentation now contains a section on LBXSCK that was missing before ("9. Creatine phosphokinase") but no explanation as to what the February 2014 revisions were, as sometimes appear.  However, the data is unchanged other than the 1 label.  There are still 6549 observations and 38 variables.
+* The 2011-12 BioPro_G.xpt file downloaded on 3/4/2014 compared to the version downloaded on 1/31/14 differ. 
+* The ONLY difference that SAS Proc Compare found between the 2 datasets was that the label for LBXSCK has been changed to  Creatine Phosphokinase(CPK) (IU/L) -- from Creatinine Phosphokinase(CPK) (IU/L).  
+* The February 2014 announcement says that BIOPRO_G "data and documentation have been changed".  The documentation now contains a section on LBXSCK that was missing before ("9. Creatine phosphokinase") but no explanation as to what the February 2014 revisions were, as sometimes appear.  
+* However, the data is unchanged other than the 1 label.  There are still 6549 observations and 38 variables.
+A: ______
