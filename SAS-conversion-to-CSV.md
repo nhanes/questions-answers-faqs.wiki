@@ -30,9 +30,12 @@ I think the original poster was looking for a free or open source approach that 
 
 The only thing I can think of would be to use the "foreign" package in R, which can import SAS transport files and then export them as CSV files. This doesn't preserve labels and does a few strange things to the treatment of missing values (which can easily be handled in whatever stats package will be used), but it is free. 
 
+```
 library(foreign)
 mydata <- read.xport(("/DIRECTORY/filename.xpt"))
 write.csv(mydata, file = "/DIRECTORY/filename.csv", row.names = FALSE)
+```
+
 ----------------------
 I have downloaded most of NHANES and have converted it to a JMP PRO File 
 ------------------
@@ -47,10 +50,13 @@ I have used R to do this for NHANES files (open source and available for Mac)
 
 This bit should get you started: http://www.statmethods.net/input/importingdata.html 
 
+```
 # in R 
 library(Hmisc)
 mydata <- sasxport.get("file.xpt")
 # character variables are converted to R factors
+```
+
 -------------------------------
 
 
@@ -59,7 +65,9 @@ small xpt files are easily readable by both non-proprietary software and non-win
 here are complete instructions about how to work with nhanes in R
 to solve your specific problem, run this script up to line 138, then run the command
 
+```
 write.csv( NHANES.0506.demographics.df , "c:/my directory/file.csv" )
+```
 
 if you don't care to learn R, #041 on twotorials.com is a two-minute video detailing how to run someone else's code
 hth :)
@@ -68,8 +76,8 @@ Funny this should come up - I've been working on this in the past few days.  I'm
 
 Obciously, you can replace my directory structure with your own
 
+```
 libname NHANES "Z:\NHANES\NHANES IV\Working Files (NHANES Library in SAS)";
-
 
 libname TEMP xport "Z:\NHANES\NHANES IV\2005-2006\Questionnaire\SAS Files\KIQ_U_D.xpt"; proc copy in=TEMP out=NHANES; run; libname TEMP xport "Z:\NHANES\NHANES IV\2007-2008\Questionnaire\SAS Files\KIQ_U_E.xpt"; proc copy in=TEMP out=NHANES; run; libname TEMP xport "Z:\NHANES\NHANES IV\2009-2010\Questionnaire\SAS Files\KIQ_U_F.xpt"; proc copy in=TEMP out=NHANES; run;
 
@@ -81,6 +89,7 @@ PROC EXPORT DATA= NHANES.Extractedandmerged
             DBMS=TAB REPLACE;
      PUTNAMES=YES;
 RUN;
+```
 
 Stat/Transfer will convert a SAS transport file into an ASCII comma delimited (CSV) file in a matter of minutes.
 
@@ -98,6 +107,7 @@ after you convert to SAS dataset  from transport file then you have to use eithe
 
 Here is an example code:
 
+```
 libname diet "F:\Dietary_NHANES";
 libname dm1  xport  "F:\Dietary_NHANES\demo_F.xpt";
 
@@ -110,3 +120,4 @@ proc export data= demo_0910;
    dbms=csv
    replace;
 run;
+```
